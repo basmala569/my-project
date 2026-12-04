@@ -1,373 +1,1468 @@
-  
-#featured-launch {
+   * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+ 
+:root {
+    --main-color: mediumslateblue;
+    --second-color: indigo;
+    --background: black;
+    --card-background: darkslategray;
+    --text-color: white;
+    --paragraph-color: silver;
+}
+ 
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+ 
+body {
+    font-family: "Cairo", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text-color);
+    transition: 0.3s;
+}
+ 
+html:not(.dark) body {
+    --background: whitesmoke;
+    --card-background: white;
+    --text-color: darkslategray;
+    --paragraph-color: slategray;
+}
+ 
+a {
+    text-decoration: none;
+    color: inherit;
+}
+ 
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+ 
+.navbar {
     width: 100%;
-    margin-bottom: 30px;
+    padding: 15px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--card-background);
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 1000;
+    border-bottom: 1px solid dimgray;
 }
  
-#featured-launch .relative.grid {
-    display: grid;
-    grid-template-columns: 1.05fr 1fr;
-    gap: 18px;
-    padding: 18px;
-    align-items: stretch;
-    background: linear-gradient(135deg, #07518c, #123e70) !important;
-    border: 1px solid rgba(96, 165, 250, 0.35);
-    border-radius: 22px;
-    overflow: hidden;
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--main-color);
 }
  
-#featured-launch .featured-photo {
-    width: 100%;
-    height: 100%;
-    min-height: 480px;
-    object-fit: cover;
-    border-radius: 16px;
-    transition: transform .4s ease;
+.logo span {
+    margin-left: 8px;
 }
  
-#featured-launch .featured-photo:hover {
-    transform: scale(1.025);
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
 }
  
-/* Launches Grid */
-#launches-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 22px;
-    align-items: stretch;
+.nav-link {
+    color: var(--text-color);
+    transition: 0.3s;
+    font-weight: 600;
 }
  
-/* Launch Card */
-.launch-card {
-    min-width: 0;
-    background: linear-gradient(145deg, #123e70, #07518c) !important;
-    border: 1px solid rgba(96, 165, 250, 0.35);
-    border-radius: 20px;
-    overflow: hidden;
-    transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
-    transform: translateY(0) scale(1);
-    box-shadow: 0 5px 15px rgba(0, 0, 0, .2);
+.nav-link:hover,
+.nav-link.active {
+    color: var(--main-color);
+}
+ 
+.themeButton {
+    background: var(--main-color);
+    color: white;
+    border: none;
+    padding: 10px 13px;
+    border-radius: 50%;
+}
+ 
+.section {
+    padding: 100px 8%;
+    min-height: 100vh;
+}
+ 
+.home {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-direction: row-reverse;
+    gap: 40px;
+    padding-top: 130px;
+}
+ 
+.home-text {
+    flex: 1;
+}
+ 
+.available {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--card-background);
+    color: mediumseagreen;
+    padding: 8px 15px;
+    border-radius: 25px;
+    margin-bottom: 20px;
+}
+ 
+.available span {
+    width: 9px;
+    height: 9px;
+    background: limegreen;
+    border-radius: 50%;
+}
+ 
+.welcome {
+    color: var(--paragraph-color);
+    font-size: 20px;
+}
+ 
+.home-text h1 {
+    font-size: 55px;
+    font-weight: 800;
+    margin: 10px 0;
+}
+ 
+.job-title {
+    color: var(--second-color);
+    font-size: 27px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+ 
+.job-title i {
+    margin-right: 10px;
+}
+ 
+.home-description {
+    color: var(--paragraph-color);
+    line-height: 2;
+    max-width: 550px;
+    margin-bottom: 25px;
+}
+ 
+.home-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+ 
+.home-buttons a {
+    padding: 12px 25px;
+    border-radius: 8px;
+    background: var(--main-color);
+    color: white;
+    transition: 0.3s;
+}
+ 
+.home-buttons a:hover {
+    transform: translateY(-4px);
+}
+ 
+.home-buttons .second-button {
+    background: transparent;
+    border: 1px solid var(--main-color);
+    color: var(--main-color);
+}
+ 
+.tech-list {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+ 
+.tech-list span {
+    background: var(--card-background);
+    padding: 8px 15px;
+    border-radius: 8px;
+    color: var(--paragraph-color);
+}
+ 
+.home-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     position: relative;
+    min-height: 400px;
 }
  
-.launch-card:hover {
-    transform: translateY(-5px) scale(1.025);
-    border-color: #60a5fa;
-    box-shadow: 0 12px 28px rgba(0, 120, 255, .3);
-    z-index: 5;
-}
- 
-/* Launch Image */
-.launch-card-image {
+.circle {
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--main-color), var(--second-color));
+    display: flex;
+    justify-content: center;
+    align-items: center;
     position: relative;
-    width: 100%;
-    height: 190px;
-    overflow: hidden;
-    background: #102c55;
+    z-index: 2;
 }
  
-.launch-card-image img,
-.launch-card > img {
-    width: 100%;
-    height: 190px;
+.circle img {
+    width: 255px;
+    height: 255px;
+    border-radius: 50%;
     object-fit: cover;
-    display: block;
-    transition: transform .4s ease;
 }
  
-.launch-card:hover .launch-card-image img,
-.launch-card:hover > img {
-    transform: scale(1.07);
+.circle-one {
+    position: absolute;
+    width: 330px;
+    height: 330px;
+    border: 2px dashed var(--main-color);
+    border-radius: 50%;
+    animation: rotate 15s linear infinite;
 }
  
-/* Card Content */
-.launch-card h3 {
-    color: #fff;
+.circle-two {
+    position: absolute;
+    width: 370px;
+    height: 370px;
+    border: 1px solid var(--second-color);
+    border-radius: 50%;
+}
+ 
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+ 
+.floating-icon {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    background: var(--card-background);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--main-color);
+    font-size: 23px;
+    box-shadow: 0 5px 20px black;
+    z-index: 3;
+}
+ 
+.floating-icon.one {
+    top: 35px;
+    right: 10%;
+}
+ 
+.floating-icon.two {
+    bottom: 35px;
+    left: 10%;
+}
+ 
+.floating-icon.three {
+    top: 20%;
+    left: 5%;
+}
+ 
+.floating-icon.four {
+    bottom: 15%;
+    right: 8%;
+}
+ 
+.section-heading {
+    text-align: center;
+    margin-bottom: 50px;
+}
+ 
+.section-heading p {
+    color: var(--main-color);
     font-size: 16px;
-    font-weight: 700;
-    line-height: 1.5;
     margin-bottom: 10px;
 }
  
-.launch-card p {
-    color: #dbeafe;
-    font-size: 13px;
-    line-height: 1.5;
+.section-heading h2 {
+    font-size: 35px;
+    font-weight: bold;
 }
  
-/* Card Buttons */
-.launch-card button {
-    transition: all .25s ease;
+.section-heading h2 span {
+    color: var(--main-color);
 }
  
-.launch-card button:hover {
-    transform: translateY(-2px);
-    filter: brightness(1.12);
+.heading-line {
+    width: 70px;
+    height: 4px;
+    background: linear-gradient(to right, var(--main-color), var(--second-color));
+    margin: 15px auto;
+    border-radius: 10px;
 }
  
-/* ================================
-   PLANETS SECTION
-================================ */
- 
-#planets-grid {
+.about-content {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 18px;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    direction: ltr;
 }
  
-.planet-card {
-    border: 1px solid rgba(96, 165, 250, .4);
-    border-radius: 18px;
-    background: linear-gradient(145deg, #123e70, #07518c) !important;
-    transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+.code-box {
+    background: black;
+    border: 1px solid var(--second-color);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 35px indigo;
 }
  
-.planet-card:hover {
-    transform: translateY(-5px) scale(1.025);
-    border-color: #60a5fa;
-    box-shadow: 0 10px 25px rgba(0, 120, 255, .25);
+.code-header {
+    background: darkslategray;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
 }
  
-/* ================================
-   RESPONSIVE
-================================ */
- 
-@media (max-width: 1100px) {
-    #launches-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
- 
-    #featured-launch .relative.grid {
-        grid-template-columns: 1fr 1fr;
-    }
- 
-    #planets-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
+.code-dots {
+    display: flex;
+    gap: 7px;
 }
  
-@media (max-width: 700px) {
-    #launches-grid {
-        grid-template-columns: 1fr;
-        gap: 18px;
-    }
- 
-    #featured-launch .relative.grid {
-        grid-template-columns: 1fr;
-    }
- 
-    #featured-launch .featured-photo {
-        min-height: 250px;
-    }
- 
-    #planets-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+.code-dots span {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: tomato;
 }
  
-@media (prefers-reduced-motion: reduce) {
-    .launch-card,
-    .launch-card img,
-    .planet-card,
-    #featured-launch .featured-photo {
-        transition: none;
-    }
-}
- body {
-    background: radial-gradient(circle at 80% 10%, #1c2852 0, transparent 34%),
-                radial-gradient(circle at 10% 80%, #17143e 0, transparent 32%),
-                #070b18 !important;
-    color: #e2e8f0 !important;
+.code-dots span:nth-child(2) {
+    background: gold;
 }
  
-main,
-.app-section {
-    background: transparent !important;
-    color: #e2e8f0 !important;
+.code-dots span:nth-child(3) {
+    background: limegreen;
 }
  
-.app-section h1,
-.app-section h2,
-.app-section h3 {
-    color: #f8fafc !important;
+.code-box pre {
+    padding: 25px;
+    color: lightgreen;
+    direction: ltr;
+    text-align: left;
+    font-size: 14px;
+    line-height: 1.8;
+    overflow-x: auto;
 }
  
-.planet-card,
-#planet-details,
-#planet-detail {
-    background: linear-gradient(145deg, #123e70, #07518c) !important;
-    border: 1px solid rgba(96, 165, 250, .4);
-    border-radius: 18px;
-}
- body,
-main,
-.app-section {
-    background-color: #070b18 !important;
-    color: #e2e8f0 !important;
+.about-text {
+    direction: rtl;
 }
  
-.app-section h1,
-.app-section h2,
-.app-section h3,
-.app-section p {
-    color: #e2e8f0;
-}
- #planets-grid {
-    display: grid !important;
-    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-    gap: 20px !important;
+.about-text h3 {
+    font-size: 27px;
+    margin-bottom: 20px;
 }
  
-.planet-card {
-    min-width: 0;
-    height: 230px;
-    padding: 18px;
+.about-text h3 span {
+    color: var(--main-color);
+}
+ 
+.about-text p {
+    color: var(--paragraph-color);
+    line-height: 2;
+    margin-bottom: 15px;
+}
+ 
+.about-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 25px 0;
+}
+ 
+.about-tags span {
+    background: var(--card-background);
+    padding: 10px 15px;
+    border-radius: 8px;
+    color: var(--main-color);
+}
+ 
+.what-i-do {
+    background: var(--card-background);
+    padding: 20px;
+    border-radius: 12px;
+    border-right: 4px solid var(--main-color);
+}
+ 
+.what-i-do h3 {
+    font-size: 22px;
+}
+ 
+.what-i-do ul {
+    padding-right: 20px;
+    color: var(--paragraph-color);
+    line-height: 2.2;
+}
+ 
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 45px;
+}
+ 
+.stat-box {
+    background: var(--card-background);
+    padding: 25px;
     text-align: center;
-    overflow: hidden;
+    border-radius: 12px;
+    border: 1px solid dimgray;
+    transition: 0.3s;
 }
  
-.planet-card img {
-    width: 110px;
-    height: 110px;
-    object-fit: contain;
+.stat-box:hover {
+    transform: translateY(-7px);
+    border-color: var(--main-color);
+}
+ 
+.stat-box h3 {
+    color: var(--main-color);
+    font-size: 30px;
+}
+ 
+.stat-box p {
+    color: var(--paragraph-color);
+    margin: 0;
+}
+ 
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+ 
+.skill-card {
+    background: var(--card-background);
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid dimgray;
+    position: relative;
+    transition: 0.3s;
+}
+ 
+.skill-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--main-color);
+}
+ 
+.skill-icon {
+    width: 55px;
+    height: 55px;
+    background: darkslategray;
+    color: var(--main-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 12px;
+    font-size: 27px;
+    margin-bottom: 20px;
+}
+ 
+.skill-card h3 {
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+ 
+.skill-card p {
+    color: var(--paragraph-color);
+}
+ 
+.progress {
+    height: 8px;
+    background: dimgray;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 20px;
+}
+ 
+.progress span {
     display: block;
-    margin: 0 auto 12px;
+    height: 100%;
+    background: linear-gradient(to right, var(--main-color), var(--second-color));
+    border-radius: 10px;
 }
  
-@media (max-width: 768px) {
-    #planets-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    }
-}
-  
-#planets-grid {
-    display: grid !important;
-    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-    gap: 20px !important;
-    width: 100%;
+.skill-number {
+    display: block;
+    color: var(--main-color);
+    text-align: left;
+    margin-top: 8px;
+    font-weight: bold;
 }
  
-.planet-card {
-    width: 100% !important;
-    min-width: 0 !important;
-    height: 250px !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: center !important;
-    padding: 15px !important;
-    border-radius: 18px !important;
+.tabs {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 35px;
+}
+ 
+.tab-button {
+    padding: 10px 22px;
+    border: 1px solid var(--main-color);
+    background: transparent;
+    color: var(--text-color);
+    border-radius: 8px;
+    transition: 0.3s;
+}
+ 
+.tab-button:hover,
+.tab-button.active {
+    background: var(--main-color);
+    color: white;
+}
+ 
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+ 
+.project-card {
+    background: var(--card-background);
+    border-radius: 15px;
     overflow: hidden;
+    border: 1px solid dimgray;
+    transition: 0.3s;
 }
  
-.planet-card img {
-    width: 110px !important;
-    height: 110px !important;
-    object-fit: contain !important;
+.project-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--main-color);
+}
+ 
+.project-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+ 
+.project-info {
+    padding: 20px;
+}
+ 
+.project-info h3 {
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+ 
+.project-info p {
+    color: var(--paragraph-color);
+}
+ 
+.project-info span {
+    color: var(--main-color);
+    font-size: 14px;
+}
+ 
+ .experience {
+    background: linear-gradient(to bottom, midnightblue, darkslateblue);
+}
+ 
+.timeline {
+    width: 100%;
+    max-width: 1100px;
+    margin: auto;
+    position: relative;
+}
+ 
+.timeline::before {
+    content: "";
+    position: absolute;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(to bottom, deepskyblue, mediumslateblue);
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+}
+ 
+.timeline-item {
+    width: 50%;
+    padding: 20px 30px;
+    position: relative;
+}
+ 
+.timeline-item.right {
+    margin-right: 50%;
+}
+ 
+.timeline-item.left {
+    margin-left: 0;
+}
+ 
+.timeline-card {
+    background: linear-gradient(135deg, darkslateblue, midnightblue);
+    border: 1px solid deepskyblue;
+    border-radius: 15px;
+    padding: 30px;
+    position: relative;
+    color: white;
+    transition: 0.3s;
+}
+ 
+.timeline-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 25px royalblue;
+}
+ 
+.timeline-card > i {
+    color: deepskyblue;
+    font-size: 25px;
+    margin-bottom: 25px;
+}
+ 
+.timeline-card .date {
+    float: left;
+    background: darkslateblue;
+    color: lightskyblue;
+    padding: 8px 13px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+ 
+.timeline-card h3 {
+    font-size: 22px;
+    margin: 15px 0 8px;
+}
+ 
+.timeline-card h4 {
+    color: lightskyblue;
+    font-size: 17px;
+    margin-bottom: 15px;
+}
+ 
+.timeline-card p {
+    color: lightcyan;
+    line-height: 2;
+}
+ 
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+}
+ 
+.tags span {
+    background: cadetblue;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 12px;
+}
+ 
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 70px;
+}
+ 
+.feature-card {
+    text-align: center;
+    padding: 30px 20px;
+    border: 1px solid steelblue;
+    border-radius: 15px;
+    background: linear-gradient(135deg, midnightblue, darkslateblue);
+    color: white;
+    transition: 0.3s;
+}
+ 
+.feature-card:hover {
+    transform: translateY(-8px);
+    border-color: deepskyblue;
+}
+ 
+.feature-icon {
+    width: 65px;
+    height: 65px;
+    margin: auto auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    background: linear-gradient(135deg, mediumslateblue, deepskyblue);
+    color: white;
+    font-size: 27px;
+}
+ 
+.feature-card h3 {
     margin-bottom: 12px;
 }
  
-@media (max-width: 900px) {
-    #planets-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+.feature-card p {
+    color: lightblue;
+    line-height: 1.8;
+    margin: 0;
+}
+ 
+.testimonials {
+    background: linear-gradient(to bottom, midnightblue, darkslateblue);
+}
+ 
+.testimonial-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    max-width: 1200px;
+    margin: auto;
+}
+ 
+.testimonial-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    flex: 1;
+}
+ 
+.client-card {
+    background: linear-gradient(135deg, darkslateblue, midnightblue);
+    border: 1px solid steelblue;
+    border-radius: 15px;
+    padding: 25px;
+    color: white;
+    transition: 0.3s;
+}
+ 
+.client-card:hover {
+    transform: translateY(-7px);
+    border-color: deepskyblue;
+}
+ 
+.client-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+ 
+.client-info img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 2px solid deepskyblue;
+    object-fit: cover;
+}
+ 
+.client-info h3 {
+    font-size: 19px;
+    margin-bottom: 5px;
+}
+ 
+.client-info p {
+    color: lightblue;
+    font-size: 13px;
+    margin: 0;
+}
+ 
+.stars {
+    color: gold;
+    font-size: 22px;
+    margin: 20px 0;
+    direction: ltr;
+    text-align: right;
+}
+ 
+.client-comment {
+    color: lightcyan;
+    line-height: 2;
+    margin: 0;
+}
+ 
+.testimonial-arrow {
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    border: 1px solid steelblue;
+    border-radius: 50%;
+    background: darkslateblue;
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+}
+ 
+.testimonial-arrow:hover {
+    background: deepskyblue;
+}
+ 
+.testimonial-dots {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 30px;
+}
+ 
+.testimonial-dots span {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: lightskyblue;
+}
+ 
+.testimonial-dots span.active {
+    background: mediumslateblue;
+    transform: scale(1.2);
+}
+ .project-call {
+    margin: 40px 5%;
+    padding: 55px 25px;
+    text-align: center;
+    border: 3px solid mediumslateblue;
+    border-radius: 25px;
+    background: linear-gradient(120deg, midnightblue, darkslateblue);
+    color: white;
+}
+ 
+.project-call h2 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+ 
+.project-call p {
+    color: lightblue;
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+ 
+.call-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+ 
+.call-buttons a {
+    padding: 13px 25px;
+    border-radius: 10px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+ 
+.call-primary {
+    background: deepskyblue;
+    color: white;
+}
+ 
+.call-secondary {
+    border: 2px solid white;
+    color: white;
+}
+ 
+.call-buttons a:hover {
+    transform: translateY(-5px);
+}
+ 
+.numbers {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    padding: 70px 8%;
+    background: linear-gradient(to bottom, midnightblue, black);
+    text-align: center;
+}
+ 
+.number-card {
+    color: white;
+}
+ 
+.number-icon {
+    width: 75px;
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: auto auto 15px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, mediumslateblue, deepskyblue);
+    font-size: 28px;
+}
+ 
+.number-card h2 {
+    color: lightskyblue;
+    font-size: 38px;
+    font-weight: bold;
+}
+ 
+.number-card p {
+    color: lightcyan;
+    font-size: 17px;
+}
+ 
+  .contact {
+    background: linear-gradient(135deg, midnightblue, black);
+    padding: 100px 8%;
+}
+ 
+.contact .section-heading h2 {
+    color: white;
+}
+ 
+.contact .section-heading h2 span {
+    color: turquoise;
+}
+ 
+.contact .section-heading p {
+    color: deepskyblue;
+}
+ 
+.contact .heading-line {
+    background: linear-gradient(to right, deepskyblue, turquoise);
+}
+ 
+.contact-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    direction: ltr;
+    align-items: start;
+}
+ 
+.contact-form {
+    direction: rtl;
+    background: linear-gradient(135deg, midnightblue, darkslategray);
+    padding: 25px;
+    border: 1px solid teal;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+ 
+.contact-form label {
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    margin-top: 5px;
+}
+ 
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid teal;
+    border-radius: 9px;
+    outline: none;
+    background: linear-gradient(100deg, darkslategray, teal);
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+}
+ 
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: lightcyan;
+}
+ 
+.contact-form select option {
+    background: midnightblue;
+    color: white;
+}
+ 
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+    border-color: turquoise;
+    box-shadow: 0 0 10px teal;
+}
+ 
+.contact-form textarea {
+    height: 130px;
+    resize: none;
+}
+ 
+.contact-form button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 5px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(to right, deepskyblue, turquoise);
+    color: white;
+    font-family: inherit;
+    font-weight: bold;
+    font-size: 16px;
+    transition: 0.3s;
+}
+ 
+.contact-form button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px teal;
+}
+ 
+.contact-details {
+    direction: rtl;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+ 
+.contact-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: linear-gradient(110deg, midnightblue, darkslategray);
+    border: 1px solid teal;
+    border-radius: 15px;
+    padding: 22px;
+    min-height: 100px;
+    transition: 0.3s;
+}
+ 
+.contact-card:hover {
+    border-color: turquoise;
+    transform: translateY(-4px);
+}
+ 
+.contact-icon {
+    width: 55px;
+    height: 55px;
+    min-width: 55px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, deepskyblue, turquoise);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 23px;
+}
+ 
+.contact-card h3 {
+    color: lightcyan;
+    font-size: 17px;
+    margin-bottom: 5px;
+}
+ 
+.contact-card p {
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 3px;
+}
+ 
+.contact-card small {
+    color: silver;
+    font-size: 12px;
+}
+ 
+.follow-box {
+    text-align: center;
+    padding: 25px;
+    border: 3px solid transparent;
+    border-radius: 15px;
+    background:
+        linear-gradient(black, midnightblue) padding-box,
+        linear-gradient(100deg, deepskyblue, turquoise) border-box;
+}
+ 
+.follow-box h3 {
+    color: white;
+    margin-bottom: 18px;
+    font-size: 22px;
+}
+ 
+.follow-links {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+ 
+.follow-links a {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, midnightblue, darkslategray);
+    color: lightcyan;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+    transition: 0.3s;
+}
+ 
+.follow-links a:hover {
+    background: linear-gradient(135deg, deepskyblue, turquoise);
+    color: white;
+    transform: translateY(-5px);
+}
+ .footer {
+    background: black;
+    padding: 55px 8% 20px;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 45px;
+    direction: rtl;
+    border-top: 1px solid darkslategray;
+}
+ 
+.footer-about h3 {
+    color: deepskyblue;
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+ 
+.footer-about h3 i {
+    background: linear-gradient(135deg, deepskyblue, turquoise);
+    color: white;
+    padding: 10px;
+    border-radius: 9px;
+    margin-right: 8px;
+}
+ 
+.footer-about p {
+    color: silver;
+    line-height: 2;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+ 
+.cv-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    border-radius: 9px;
+    background: linear-gradient(100deg, midnightblue, darkslategray);
+    color: white;
+    font-weight: bold;
+    border: 1px solid teal;
+    transition: 0.3s;
+}
+ 
+.cv-button:hover {
+    background: linear-gradient(100deg, deepskyblue, turquoise);
+    color: white;
+}
+ 
+.footer-about .availability {
+    color: lightgreen;
+    font-size: 13px;
+    margin-top: 15px;
+}
+ 
+.footer-links,
+.footer-services {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+ 
+.footer-links h3,
+.footer-services h3 {
+    color: white;
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+ 
+.footer-links a,
+.footer-services a {
+    color: silver;
+    font-size: 14px;
+    transition: 0.3s;
+}
+ 
+.footer-links a:hover,
+.footer-services a:hover {
+    color: turquoise;
+    padding-right: 5px;
+}
+ 
+.footer-bottom {
+    grid-column: 1 / -1;
+    border-top: 1px solid darkslategray;
+    padding-top: 20px;
+    text-align: center;
+}
+ 
+.footer-bottom p {
+    color: silver;
+    font-size: 13px;
+    margin: 0;
+}
+ @media (max-width: 768px) {
+    .contact-box {
+        grid-template-columns: 1fr;
+    }
+ 
+    .footer {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+ 
+    .footer-bottom {
+        grid-column: 1;
     }
 }
  
-@media (max-width: 500px) {
-    #planets-grid {
-        grid-template-columns: 1fr !important;
+@media (max-width: 450px) {
+    .contact {
+        padding: 80px 5%;
+    }
+ 
+    .contact-form {
+        padding: 18px;
+    }
+ 
+    .contact-card {
+        padding: 15px;
+        gap: 12px;
+    }
+ 
+    .follow-links {
+        gap: 7px;
     }
 }
- .planets-grid {
-    display: grid !important;
-    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-    gap: 20px !important;
+ .navbar {
+    width: 100%;
+    height: 75px;
+    padding: 0 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--card-background);
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 1000;
+    border-bottom: 1px solid dimgray;
+    box-shadow: 0 3px 15px black;
+    direction: rtl;
+}
+ 
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 23px;
+    font-weight: bold;
+    color: var(--main-color);
+    text-decoration: none;
+}
+ 
+.logo i {
+    background: var(--main-color);
+    color: white;
+    padding: 10px;
+    border-radius: 10px;
+}
+ 
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+ 
+.nav-links li {
+    margin: 0;
+}
+ 
+.nav-link {
+    color: var(--text-color);
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    position: relative;
+    transition: 0.3s;
+}
+ 
+.nav-link::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: -8px;
+    width: 0;
+    height: 2px;
+    background: var(--main-color);
+    transition: 0.3s;
+}
+ 
+.nav-link:hover,
+.nav-link.active {
+    color: var(--main-color);
+}
+ 
+.nav-link:hover::after,
+.nav-link.active::after {
     width: 100%;
 }
  
-.planets-grid .planet-card {
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: center !important;
-    justify-content: flex-start !important;
+.themeButton {
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 50%;
+    background: var(--card-background);
+    color: var(--main-color);
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+ 
+.themeButton:hover {
+    background: var(--main-color);
+    color: white;
+    transform: rotate(20deg);
+}
+ 
+@media (max-width: 768px) {
+    .navbar {
+        height: auto;
+        min-height: 70px;
+        flex-wrap: wrap;
+        padding: 12px 4%;
+        gap: 15px;
+    }
+ 
+    .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+ 
+    .nav-link {
+        font-size: 14px;
+    }
+}
+ .settings-panel {
+    position: fixed;
+    top: 0;
+    right: -350px;
+    width: 320px;
+    height: 100vh;
+    padding: 30px 25px;
+    background: var(--card-background);
+    border-left: 1px solid var(--main-color);
+    box-shadow: 0 0 30px black;
+    z-index: 2000;
+    transition: 0.4s;
+    overflow-y: auto;
+}
+ 
+.settings-panel.open {
+    right: 0;
+}
+ 
+.settings-panel h3 {
+    font-size: 23px;
+    margin-bottom: 35px;
+    color: var(--text-color);
+}
+ 
+#closeSettings {
+    position: absolute;
+    top: 25px;
+    left: 20px;
+    width: 35px;
+    height: 35px;
+    border: none;
+    border-radius: 50%;
+    background: var(--main-color);
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+}
+ 
+.settings-panel h4 {
+    font-size: 17px;
+    margin: 25px 0 15px;
+    color: var(--text-color);
+}
+ 
+.font-option {
+    width: 100%;
+    padding: 17px;
+    margin-bottom: 10px;
+    border: 1px solid slategray;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--text-color);
+    text-align: right;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+ 
+.font-option:hover,
+.font-option.active {
+    border-color: var(--main-color);
+    background: var(--card-background);
+    color: var(--main-color);
+}
+ 
+.color-options {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
     gap: 15px;
-    width: 100% !important;
-    height: 180px !important;
-    min-width: 0;
-    padding: 15px;
+    margin-top: 20px;
 }
  
-.planets-grid .planet-card img {
-    width: 90px !important;
-    height: 90px !important;
-    object-fit: contain;
-    flex-shrink: 0;
+.color-button {
+    width: 48px;
+    height: 48px;
+    border: 3px solid transparent;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 0.3s;
 }
  
-@media (max-width: 900px) {
-    .planets-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    }
+.color-button:hover {
+    transform: scale(1.12);
+    border-color: white;
 }
  
-@media (max-width: 500px) {
-    .planets-grid {
-        grid-template-columns: 1fr !important;
-    }
-}
- .planets-grid {
-    display: grid !important;
-    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-    gap: 18px !important;
-    width: 100% !important;
+.color-button:nth-child(1) {
+    background: turquoise;
 }
  
-.planet-card {
-    display: grid !important;
-    grid-template-columns: 100px minmax(0, 1fr) !important;
-    grid-template-rows: auto 1fr !important;
-    align-items: center !important;
-    gap: 8px 12px !important;
-    height: 180px !important;
-    min-width: 0 !important;
-    padding: 15px !important;
-    overflow: hidden !important;
+.color-button:nth-child(2) {
+    background: lightgreen;
 }
  
-.planet-card > div:first-child {
-    grid-column: 1;
-    grid-row: 1 / 3;
-    height: 110px !important;
-    margin: 0 !important;
+.color-button:nth-child(3) {
+    background: gold;
 }
  
-.planet-card > div:first-child img {
-    width: 100px !important;
-    height: 100px !important;
-    object-fit: contain !important;
+.color-button:nth-child(4) {
+    background: lightskyblue;
 }
  
-.planet-card h3 {
-    grid-column: 2;
-    text-align: left !important;
-    margin: 0 !important;
+.color-button:nth-child(5) {
+    background: yellow;
 }
  
-.planet-card > div:last-child {
-    grid-column: 2;
-    min-width: 0;
-    overflow: hidden;
-}
- 
-@media (max-width: 900px) {
-    .planets-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    }
-}
- 
-@media (max-width: 500px) {
-    .planets-grid {
-        grid-template-columns: 1fr !important;
-    }
+.color-button:nth-child(6) {
+    background: darkorange;
 }
  
