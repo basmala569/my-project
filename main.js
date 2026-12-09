@@ -1,128 +1,393 @@
- let navLinks = document.querySelectorAll(".nav-link");
-let sections = document.querySelectorAll("section");
  
-window.onscroll = function () {
-    sections.forEach(function (section) {
-        let top = window.scrollY;
-        let offset = section.offsetTop - 150;
-        let height = section.offsetHeight;
-        let id = section.getAttribute("id");
+let contacts = JSON.parse(localStorage.getItem("contacts")) || [];
  
-        if (top >= offset && top < offset + height) {
-            navLinks.forEach(function (link) {
-                link.classList.remove("active");
+let editingId = null;
  
-                if (link.getAttribute("href") == "#" + id) {
-                    link.classList.add("active");
-                }
-            });
-        }
-    });
+const modal = document.getElementById("contactModal");
+const form = document.getElementById("contactForm");
  
-    let topButton = document.getElementById("topButton");
+const nameInput = document.getElementById("name");
+const phoneInput = document.getElementById("phone");
+const emailInput = document.getElementById("email");
+const addressInput = document.getElementById("address");
+const groupInput = document.getElementById("group");
  
-    if (window.scrollY > 300) {
-        topButton.classList.add("show");
-    } else {
-        topButton.classList.remove("show");
-    }
-};
+const favoriteInput = document.getElementById("favorite");
+const emergencyInput = document.getElementById("emergency");
  
-let themeButton = document.getElementById("themeButton");
+const contactsList = document.getElementById("contactsList");
+const favoritesList = document.getElementById("favoritesList");
+const emergencyList = document.getElementById("emergencyList");
  
-themeButton.onclick = function () {
-    document.documentElement.classList.toggle("dark");
+const searchInput = document.getElementById("searchInput");
  
-    if (document.documentElement.classList.contains("dark")) {
-        themeButton.innerHTML = '<i class="fa-solid fa-moon"></i>';
-    } else {
-        themeButton.innerHTML = '<i class="fa-solid fa-sun"></i>';
-    }
-};
- 
-let tabButtons = document.querySelectorAll(".tab-button");
-let projects = document.querySelectorAll(".project-card");
- 
-tabButtons.forEach(function (button) {
-    button.onclick = function () {
-        tabButtons.forEach(function (btn) {
-            btn.classList.remove("active");
-        });
- 
-        button.classList.add("active");
- 
-        let category = button.getAttribute("data-category");
- 
-        projects.forEach(function (project) {
-            if (category == "all" || project.getAttribute("data-category") == category) {
-                project.style.display = "block";
-            } else {
-                project.style.display = "none";
-            }
-        });
-    };
-});
- 
-let slides = document.querySelectorAll(".testimonial-slide");
-let nextButton = document.getElementById("nextButton");
-let previousButton = document.getElementById("previousButton");
-let currentSlide = 0;
- 
-function showSlide(index) {
-    slides.forEach(function (slide) {
-        slide.classList.remove("active");
-    });
- 
-    slides[index].classList.add("active");
+function saveData() {
+    localStorage.setItem("contacts", JSON.stringify(contacts));
 }
  
-nextButton.onclick = function () {
-    currentSlide++;
+function openModal() {
+    modal.style.display = "flex";
+}
  
-    if (currentSlide >= slides.length) {
-        currentSlide = 0;
+function closeModal() {
+    modal.style.display = "none";
+    form.reset();
+    editingId = null;
+ 
+    document.getElementById("modalTitle").textContent = "Add New Contact";
+}
+ 
+document.getElementById("addButton").addEventListener("click", function() {
+    form.reset();
+    editingId = null;
+ 
+    document.getElementById("modalTitle").textContent = "Add New Contact";
+ 
+    openModal();
+});
+ 
+document.getElementById("closeButton").addEventListener("click", closeModal);
+ 
+document.getElementById("cancelButton").addEventListener("click", closeModal);
+ 
+function validateData(name, phone, email) {
+ 
+    if (name.trim().length < 2) {
+        Swal.fire("Error", "Please enter a valid name", "error");
+        return false;
     }
  
-    showSlide(currentSlide);
-};
+    const phonePattern = /^\+?[0-9\s-]{7,18}$/;
  
- let testimonialCards = document.querySelector(".testimonial-cards");
-  let dots = document.querySelectorAll(".testimonial-dots span");
+    if (!phonePattern.test(phone.trim())) {
+        Swal.fire("Error", "Please enter a valid phone number", "error");
+        return false;
+    }
  
+    if (email !== "") {
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
  
+        if (!emailPattern.test(email)) {
+            Swal.fire("Error", "Please enter a valid email", "error");
+            return false;
+        }
+    }
  
-nextButton.onclick = function () {
-    let firstCard = testimonialCards.firstElementChild;
-    testimonialCards.appendChild(firstCard);
-    updateDots();
-};
+    return true;
+}
  
-previousButton.onclick = function () {
-    let lastCard = testimonialCards.lastElementChild;
-    testimonialCards.prepend(lastCard);
-    updateDots();
-};
- let themeButton = document.getElementById("themeButton");
+form.addEventListener("submit", function(e) {
  
-themeButton.onclick = function () {
-    document.documentElement.classList.toggle("dark");
+    e.preventDefault();
  
-    if (document.documentElement.classList.contains("dark")) {
-        themeButton.innerHTML = '<i class="fa-solid fa-moon"></i>';
+    const name = nameInput.value.trim();
+    const phone = phoneInput.value.trim();
+    const email = emailInput.value.trim();
+    const address = addressInput.value.trim();
+    const group = groupInput.value;
+ 
+    const favorite = favoriteInput.checked;
+    const emergency = emergencyInput.checked;
+ 
+    if (!validateData(name, phone, email)) {
+        return;
+    }
+ 
+    if (editingId !== null) {
+ 
+        let contact = contacts.find(function(item) {
+            return item.id === editingId;
+        });
+ 
+        contact.name = name;
+        contact.phone = phone;
+        contact.email = email;
+        contact.address = address;
+        contact.group = group;
+        contact.favorite = favorite;
+        contact.emergency = emergency;
+ 
+        Swal.fire("Updated!", "Contact updated successfully", "success");
+ 
     } else {
-        themeButton.innerHTML = '<i class="fa-solid fa-sun"></i>';
+ 
+        const newContact = {
+            id: Date.now(),
+            name: name,
+            phone: phone,
+            email: email,
+            address: address,
+            group: group,
+            favorite: favorite,
+            emergency: emergency
+        };
+ 
+        contacts.push(newContact);
+ 
+        Swal.fire("Added!", "Contact added successfully", "success");
     }
-};
  
-let gearButton = document.getElementById("gearButton");
-let settingsPanel = document.getElementById("settingsPanel");
-let closeSettings = document.getElementById("closeSettings");
+    saveData();
+    renderContacts();
+    closeModal();
  
-gearButton.onclick = function () {
-    settingsPanel.classList.add("open");
-};
+});
  
-closeSettings.onclick = function () {
-    settingsPanel.classList.remove("open");
-};
+function renderContacts(list = contacts) {
+ 
+    contactsList.innerHTML = "";
+ 
+    document.getElementById("totalCount").textContent = contacts.length;
+ 
+    document.getElementById("favoriteCount").textContent =
+        contacts.filter(function(item) {
+            return item.favorite;
+        }).length;
+ 
+    document.getElementById("emergencyCount").textContent =
+        contacts.filter(function(item) {
+            return item.emergency;
+        }).length;
+ 
+    document.getElementById("contactSubtitle").textContent =
+        "Manage and organize your " + contacts.length + " contacts";
+ 
+    if (list.length === 0) {
+ 
+        contactsList.innerHTML = `
+            <div class="empty-message">
+                <div>♙</div>
+                <h3>No contacts found</h3>
+                <p>Click "Add Contact" to get started</p>
+            </div>
+        `;
+ 
+    } else {
+ 
+        list.forEach(function(contact) {
+ 
+            const card = document.createElement("div");
+ 
+            card.className = "contact-card";
+ 
+            card.innerHTML = `
+                <div class="contact-top">
+ 
+                    <div class="contact-avatar">
+                        ${escapeHTML(contact.name.charAt(0).toUpperCase())}
+                    </div>
+ 
+                    <div class="contact-info">
+                        <h3>${escapeHTML(contact.name)}</h3>
+                        <p>${escapeHTML(contact.group)}</p>
+                    </div>
+ 
+                </div>
+ 
+                <div class="contact-details">
+ 
+                    <p>☎ ${escapeHTML(contact.phone)}</p>
+                    <p>✉ ${escapeHTML(contact.email || "No email")}</p>
+                    <p>⌖ ${escapeHTML(contact.address || "No address")}</p>
+ 
+                    <p>
+                        ${contact.favorite ? "★ Favorite" : ""}
+                        ${contact.emergency ? " ♥ Emergency" : ""}
+                    </p>
+ 
+                </div>
+ 
+                <div class="contact-actions">
+ 
+                    <a href="tel:${escapeHTML(contact.phone)}">☎</a>
+ 
+                    ${contact.email ? `<a href="mailto:${encodeURIComponent(contact.email)}">✉</a>` : ""}
+ 
+                    <button class="edit-button">Edit</button>
+ 
+                    <button class="delete-button">Delete</button>
+ 
+                </div>
+            `;
+ 
+            card.querySelector(".edit-button").addEventListener("click", function() {
+                editContact(contact.id);
+            });
+ 
+            card.querySelector(".delete-button").addEventListener("click", function() {
+                deleteContact(contact.id);
+            });
+ 
+            contactsList.appendChild(card);
+ 
+        });
+ 
+    }
+ 
+    renderFavorites();
+    renderEmergency();
+}
+ 
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, function(char) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        }[char];
+    });
+}
+  
+function editContact(id) {
+ 
+    const contact = contacts.find(function(item) {
+        return item.id === id;
+    });
+ 
+    if (!contact) return;
+ 
+    editingId = id;
+ 
+    nameInput.value = contact.name;
+    phoneInput.value = contact.phone;
+    emailInput.value = contact.email;
+    addressInput.value = contact.address;
+    groupInput.value = contact.group;
+ 
+    favoriteInput.checked = contact.favorite;
+    emergencyInput.checked = contact.emergency;
+ 
+    document.getElementById("modalTitle").textContent = "Edit Contact";
+ 
+    openModal();
+}
+ 
+function deleteContact(id) {
+ 
+    Swal.fire({
+        title: "Are you sure?",
+        text: "Do you want to delete this contact?",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonText: "Yes, delete it",
+        cancelButtonText: "Cancel"
+    }).then(function(result) {
+ 
+        if (result.isConfirmed) {
+ 
+            contacts = contacts.filter(function(item) {
+                return item.id !== id;
+            });
+ 
+            saveData();
+            renderContacts();
+ 
+            Swal.fire("Deleted!", "Contact deleted successfully", "success");
+        }
+ 
+    });
+ 
+}
+ 
+function renderFavorites() {
+ 
+    const favorites = contacts.filter(function(item) {
+        return item.favorite;
+    });
+ 
+    favoritesList.innerHTML = "";
+ 
+    if (favorites.length === 0) {
+        favoritesList.innerHTML = '<p class="empty-side">No favorites yet</p>';
+        return;
+    }
+ 
+    favorites.forEach(function(contact) {
+ 
+        const item = document.createElement("div");
+ 
+        item.className = "side-contact";
+ 
+        item.innerHTML = `
+            <strong>${escapeHTML(contact.name)}</strong>
+            <span>${escapeHTML(contact.phone)}</span>
+            <button class="remove-favorite">★</button>
+        `;
+ 
+        item.querySelector(".remove-favorite").addEventListener("click", function() {
+ 
+            contact.favorite = false;
+ 
+            saveData();
+            renderContacts();
+ 
+        });
+ 
+        favoritesList.appendChild(item);
+ 
+    });
+ 
+}
+ 
+function renderEmergency() {
+ 
+    const emergencyContacts = contacts.filter(function(item) {
+        return item.emergency;
+    });
+ 
+    emergencyList.innerHTML = "";
+ 
+    if (emergencyContacts.length === 0) {
+        emergencyList.innerHTML = '<p class="empty-side">No emergency contacts</p>';
+        return;
+    }
+ 
+    emergencyContacts.forEach(function(contact) {
+ 
+        const item = document.createElement("div");
+ 
+        item.className = "side-contact";
+ 
+        item.innerHTML = `
+            <strong>${escapeHTML(contact.name)}</strong>
+            <span>${escapeHTML(contact.phone)}</span>
+            <button class="remove-emergency">♥</button>
+        `;
+ 
+        item.querySelector(".remove-emergency").addEventListener("click", function() {
+ 
+            contact.emergency = false;
+ 
+            saveData();
+            renderContacts();
+ 
+        });
+ 
+        emergencyList.appendChild(item);
+ 
+    });
+ 
+}
+ 
+searchInput.addEventListener("input", function() {
+ 
+    const value = searchInput.value.toLowerCase().trim();
+ 
+    const result = contacts.filter(function(contact) {
+ 
+        return (
+            contact.name.toLowerCase().includes(value) ||
+            contact.phone.toLowerCase().includes(value) ||
+            contact.email.toLowerCase().includes(value)
+        );
+ 
+    });
+ 
+    renderContacts(result);
+ 
+});
+ 
+renderContacts();
  
