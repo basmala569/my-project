@@ -1,216 +1,99 @@
 <html>
     <head>
-<link rel="stylesheet" href="css/stylesheet.css" />
-<link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-    />
-    <title>contact hup</title>
+        <title>quiz master</title>
+            <link rel="stylesheet" href="/css/stylesheet.css" />
     </head>
     <body>
-        <div class="container">
+  <header class="header">
+        <div class="logo">◉ QUIZ<span>MASTER</span></div>
+        <small>TEST YOUR KNOWLEDGE</small>
+    </header>
  
-        <header class="header">
-            <div class="logo">
-                <div class="logo-icon">▣</div>
-                <div>
-                    <h2>ContactHub</h2>
-                    <p>Smart Contact Manager</p>
-                </div>
+    <main>
+        <section id="setupScreen" class="setup-card">
+ 
+            <label>♟ PLAYER NAME</label>
+            <input id="playerName" type="text" placeholder="Enter your name">
+ 
+            <label>▰ SELECT ARENA</label>
+            <select id="category">
+                <option value="Random Category">Random Category</option>
+                <option value="General Knowledge">General Knowledge</option>
+                <option value="Animals">Animals</option>
+                <option value="Mathematics">Mathematics</option>
+                <option value="Computers">Computers</option>
+                <option value="Geography">Geography</option>
+                <option value="Sports">Sports</option>
+                <option value="History">History</option>
+                <option value="Science & Nature">Science & Nature</option>
+                <option value="Entertainment: Film">Entertainment: Film</option>
+                <option value="Entertainment: Music">Entertainment: Music</option>
+                <option value="Entertainment: Television">Entertainment: Television</option>
+                <option value="Entertainment: Video Games">Entertainment: Video Games</option>
+            </select>
+ 
+            <label>◉ DIFFICULTY LEVEL</label>
+            <select id="difficulty">
+                <option value="Easy">Easy Mode</option>
+                <option value="Medium">Medium Mode</option>
+                <option value="Hard">Hard Mode</option>
+            </select>
+ 
+            <label>ϟ NUMBER OF ROUNDS</label>
+            <input id="rounds" type="number" min="1" max="50" value="10">
+            <small class="hint">More rounds = More XP potential!</small>
+ 
+            <button id="startBtn" class="start-btn">▶ START GAME</button>
+            <p id="setupError"></p>
+        </section>
+ 
+        <section id="quizScreen" class="quiz-card hidden">
+ 
+            <div class="progress-heading">
+                <span>ϟ PROGRESS</span>
+                <span id="roundText">Round 1/10</span>
             </div>
  
-            <div class="header-buttons">
-                <button class="add-button" id="addButton">+ Add Contact</button>
-                <button class="small-button">🔔
- </button>
-                <button class="small-button">⚙</button>
-            </div>
-        </header>
- 
-        <section class="stats">
- 
-            <div class="stat-card">
-                <div class="stat-icon blue">👥</div>
-                <div>
-                    <p>TOTAL</p>
-                    <h2 id="totalCount">0</h2>
-                </div>
+            <div class="progress-track">
+                <div id="progressBar"></div>
             </div>
  
-            <div class="stat-card">
-                <div class="stat-icon orange">★</div>
-                <div>
-                    <p>FAVORITES</p>
-                    <h2 id="favoriteCount">0</h2>
-                </div>
+            <div class="status-row">
+                <span class="status category-status">▮ <span id="categoryText"></span></span>
+                <span class="status easy-status" id="difficultyText">● Easy</span>
+                <span class="status timer-status">◉ <span id="timer">15</span> s</span>
+                <span class="status round-status" id="roundNumber">◎ 1/10</span>
             </div>
  
-            <div class="stat-card">
-                <div class="stat-icon red">♥</div>
-                <div>
-                    <p>EMERGENCY</p>
-                    <h2 id="emergencyCount">0</h2>
-                </div>
+            <div class="question-box">
+                <h2 id="questionText"></h2>
+            </div>
+ 
+            <div id="answers" class="answers-grid"></div>
+ 
+            <p class="keyboard-hint">⌨ Press 1-4 to select</p>
+ 
+            <div class="score-panel">
+                <small>SCORE</small>
+                <strong id="score">0</strong>
             </div>
  
         </section>
  
-        <main class="main-content">
- 
-            <section class="contacts-section">
- 
-                <h1>All Contacts</h1>
-                <p class="subtitle" id="contactSubtitle">
-                    Manage and organize your contacts
-                </p>
- 
-                <input
-                    type="text"
-                    id="searchInput"
-                    placeholder="⌕  Search by name, phone, or email..."
-                    class="search-input"
-                >
- 
-                <div class="contacts-list" id="contactsList">
- 
-                    <div class="empty-message">
-                        <div>♙</div>
-                        <h3>No contacts found</h3>
-                        <p>Click "Add Contact" to get started</p>
-                    </div>
- 
-                </div>
- 
-            </section>
- 
-            <aside class="sidebar">
- 
-                <div class="side-card">
- 
-                    <div class="side-title">
-                        <div class="side-icon orange">★</div>
-                        <div>
-                            <h3>Favorites</h3>
-                            <p>Quick access to starred contacts</p>
-                        </div>
-                    </div>
- 
-                    <div id="favoritesList" class="side-list">
-                        <p class="empty-side">No favorites yet</p>
-                    </div>
- 
-                </div>
- 
-                <div class="side-card">
- 
-                    <div class="side-title">
-                        <div class="side-icon red">♥</div>
-                        <div>
-                            <h3>Emergency</h3>
-                            <p>Important contacts for urgent calls</p>
-                        </div>
-                    </div>
- 
-                    <div id="emergencyList" class="side-list">
-                        <p class="empty-side">No emergency contacts</p>
-                    </div>
- 
-                </div>
- 
-            </aside>
- 
-        </main>
- 
-    </div>
- 
-    <!-- Add Contact Modal -->
- 
-    <div class="modal" id="contactModal">
- 
-        <div class="modal-content">
- 
-            <div class="modal-header">
-                <h2 id="modalTitle">Add New Contact</h2>
-                <button id="closeButton" class="close-button">×</button>
+        <section id="resultScreen" class="result-card hidden">
+            <h2>QUIZ COMPLETED!</h2>
+            <p id="resultName"></p>
+            <div class="final-score">
+                <strong id="finalScore">0</strong>
+                <span>YOUR SCORE</span>
             </div>
+            <p id="resultAccuracy"></p>
+            <p id="highScore"></p>
+            <button id="playAgain" class="start-btn">▶ PLAY AGAIN</button>
+        </section>
+    </main>
  
-            <form id="contactForm">
- 
-                <div class="photo">
-                    <div class="person-icon">♟</div>
-                    <p>Contact Information</p>
-                </div>
- 
-                <label>Full Name *</label>
-                <input
-                    type="text"
-                    id="name"
-                    placeholder="Enter full name"
-                    required
-                >
- 
-                <label>Phone Number *</label>
-                <input
-                    type="tel"
-                    id="phone"
-                    placeholder="e.g., 01012345678"
-                    required
-                >
- 
-                <label>Email Address</label>
-                <input
-                    type="email"
-                    id="email"
-                    placeholder="name@example.com"
-                >
- 
-                <label>Address</label>
-                <input
-                    type="text"
-                    id="address"
-                    placeholder="Enter address"
-                >
- 
-                <label>Group</label>
-                <select id="group">
-                    <option value="Family">Family</option>
-                    <option value="Friends">Friends</option>
-                    <option value="Work">Work</option>
-                    <option value="Other">Other</option>
-                </select>
- 
-                <div class="options">
-                    <label>
-                        <input type="checkbox" id="favorite">
-                        Add to Favorites ★
-                    </label>
- 
-                    <label>
-                        <input type="checkbox" id="emergency">
-                        Emergency Contact ♥
-                    </label>
-                </div>
- 
-                <div class="modal-buttons">
-                    <button type="button" id="cancelButton" class="cancel-button">
-                        Cancel
-                    </button>
- 
-                    <button type="submit" class="save-button">
-                        Save Contact
-                    </button>
-                </div>
- 
-            </form>
- 
-        </div>
- 
-    </div>
- 
-    
- 
+    <script src="/js/main.js"></script>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="./js/main.js"></script>
     </body>
 </html>
