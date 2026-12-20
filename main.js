@@ -1,393 +1,283 @@
- 
-let contacts = JSON.parse(localStorage.getItem("contacts")) || [];
- 
-let editingId = null;
- 
-const modal = document.getElementById("contactModal");
-const form = document.getElementById("contactForm");
- 
-const nameInput = document.getElementById("name");
-const phoneInput = document.getElementById("phone");
-const emailInput = document.getElementById("email");
-const addressInput = document.getElementById("address");
-const groupInput = document.getElementById("group");
- 
-const favoriteInput = document.getElementById("favorite");
-const emergencyInput = document.getElementById("emergency");
- 
-const contactsList = document.getElementById("contactsList");
-const favoritesList = document.getElementById("favoritesList");
-const emergencyList = document.getElementById("emergencyList");
- 
-const searchInput = document.getElementById("searchInput");
- 
-function saveData() {
-    localStorage.setItem("contacts", JSON.stringify(contacts));
-}
- 
-function openModal() {
-    modal.style.display = "flex";
-}
- 
-function closeModal() {
-    modal.style.display = "none";
-    form.reset();
-    editingId = null;
- 
-    document.getElementById("modalTitle").textContent = "Add New Contact";
-}
- 
-document.getElementById("addButton").addEventListener("click", function() {
-    form.reset();
-    editingId = null;
- 
-    document.getElementById("modalTitle").textContent = "Add New Contact";
- 
-    openModal();
-});
- 
-document.getElementById("closeButton").addEventListener("click", closeModal);
- 
-document.getElementById("cancelButton").addEventListener("click", closeModal);
- 
-function validateData(name, phone, email) {
- 
-    if (name.trim().length < 2) {
-        Swal.fire("Error", "Please enter a valid name", "error");
-        return false;
-    }
- 
-    const phonePattern = /^\+?[0-9\s-]{7,18}$/;
- 
-    if (!phonePattern.test(phone.trim())) {
-        Swal.fire("Error", "Please enter a valid phone number", "error");
-        return false;
-    }
- 
-    if (email !== "") {
-        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
- 
-        if (!emailPattern.test(email)) {
-            Swal.fire("Error", "Please enter a valid email", "error");
-            return false;
-        }
-    }
- 
-    return true;
-}
- 
-form.addEventListener("submit", function(e) {
- 
-    e.preventDefault();
- 
-    const name = nameInput.value.trim();
-    const phone = phoneInput.value.trim();
-    const email = emailInput.value.trim();
-    const address = addressInput.value.trim();
-    const group = groupInput.value;
- 
-    const favorite = favoriteInput.checked;
-    const emergency = emergencyInput.checked;
- 
-    if (!validateData(name, phone, email)) {
-        return;
-    }
- 
-    if (editingId !== null) {
- 
-        let contact = contacts.find(function(item) {
-            return item.id === editingId;
-        });
- 
-        contact.name = name;
-        contact.phone = phone;
-        contact.email = email;
-        contact.address = address;
-        contact.group = group;
-        contact.favorite = favorite;
-        contact.emergency = emergency;
- 
-        Swal.fire("Updated!", "Contact updated successfully", "success");
- 
-    } else {
- 
-        const newContact = {
-            id: Date.now(),
-            name: name,
-            phone: phone,
-            email: email,
-            address: address,
-            group: group,
-            favorite: favorite,
-            emergency: emergency
-        };
- 
-        contacts.push(newContact);
- 
-        Swal.fire("Added!", "Contact added successfully", "success");
-    }
- 
-    saveData();
-    renderContacts();
-    closeModal();
- 
-});
- 
-function renderContacts(list = contacts) {
- 
-    contactsList.innerHTML = "";
- 
-    document.getElementById("totalCount").textContent = contacts.length;
- 
-    document.getElementById("favoriteCount").textContent =
-        contacts.filter(function(item) {
-            return item.favorite;
-        }).length;
- 
-    document.getElementById("emergencyCount").textContent =
-        contacts.filter(function(item) {
-            return item.emergency;
-        }).length;
- 
-    document.getElementById("contactSubtitle").textContent =
-        "Manage and organize your " + contacts.length + " contacts";
- 
-    if (list.length === 0) {
- 
-        contactsList.innerHTML = `
-            <div class="empty-message">
-                <div>♙</div>
-                <h3>No contacts found</h3>
-                <p>Click "Add Contact" to get started</p>
-            </div>
-        `;
- 
-    } else {
- 
-        list.forEach(function(contact) {
- 
-            const card = document.createElement("div");
- 
-            card.className = "contact-card";
- 
-            card.innerHTML = `
-                <div class="contact-top">
- 
-                    <div class="contact-avatar">
-                        ${escapeHTML(contact.name.charAt(0).toUpperCase())}
-                    </div>
- 
-                    <div class="contact-info">
-                        <h3>${escapeHTML(contact.name)}</h3>
-                        <p>${escapeHTML(contact.group)}</p>
-                    </div>
- 
-                </div>
- 
-                <div class="contact-details">
- 
-                    <p>☎ ${escapeHTML(contact.phone)}</p>
-                    <p>✉ ${escapeHTML(contact.email || "No email")}</p>
-                    <p>⌖ ${escapeHTML(contact.address || "No address")}</p>
- 
-                    <p>
-                        ${contact.favorite ? "★ Favorite" : ""}
-                        ${contact.emergency ? " ♥ Emergency" : ""}
-                    </p>
- 
-                </div>
- 
-                <div class="contact-actions">
- 
-                    <a href="tel:${escapeHTML(contact.phone)}">☎</a>
- 
-                    ${contact.email ? `<a href="mailto:${encodeURIComponent(contact.email)}">✉</a>` : ""}
- 
-                    <button class="edit-button">Edit</button>
- 
-                    <button class="delete-button">Delete</button>
- 
-                </div>
-            `;
- 
-            card.querySelector(".edit-button").addEventListener("click", function() {
-                editContact(contact.id);
-            });
- 
-            card.querySelector(".delete-button").addEventListener("click", function() {
-                deleteContact(contact.id);
-            });
- 
-            contactsList.appendChild(card);
- 
-        });
- 
-    }
- 
-    renderFavorites();
-    renderEmergency();
-}
- 
-function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, function(char) {
-        return {
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#39;"
-        }[char];
-    });
-}
   
-function editContact(id) {
+const questions = [
+    {
+        category: "Entertainment: Video Games",
+        question: "In Divinity: Original Sin II, what is the name of the skeletal origin character?",
+        answers: ["Fane", "Lohse", "The Red Prince", "There are no skeletal origin characters"],
+        correct: 0
+    },
+    {
+        category: "Entertainment: Video Games",
+        question: "In the Fallout: New Vegas add-on Lonesome Road, Ulysses wields a flag pole named The Liberator.",
+        answers: ["True", "False", "Not mentioned", "Both are correct"],
+        correct: 1
+    },
+    {
+        category: "Entertainment: Television",
+        question: 'In "Breaking Bad", Walter White is a high school teacher diagnosed with which form of cancer?',
+        answers: ["Lung Cancer", "Testicular Cancer", "Brain Cancer", "Prostate Cancer"],
+        correct: 0
+    },
+    {
+        category: "Science: Mathematics",
+        question: "In Roman Numerals, what does XL equate to?",
+        answers: ["15", "90", "60", "40"],
+        correct: 3
+    },
+    {
+        category: "Entertainment: Music",
+        question: "Which song is NOT by singer Tom Jones?",
+        answers: ["It's Not Unusual", "Delilah", "Never Gonna Give You Up", "What's New Pussycat"],
+        correct: 2
+    },
+    {
+        category: "Entertainment: Music",
+        question: "Who is the frontman of the band 30 Seconds to Mars?",
+        answers: ["Jared Leto", "Gerard Way", "Matthew Bellamy", "Mike Shinoda"],
+        correct: 0
+    },
+    {
+        category: "Entertainment: Video Games",
+        question: "In Danganronpa Another Episode, what is the name of the group of children who act as antagonists?",
+        answers: ["Ultimate Despair", "Monokubs", "Warriors of Hope", "Future Foundation"],
+        correct: 2
+    },
+    {
+        category: "Science & Nature",
+        question: "Rhinoplasty is a surgical procedure performed on which body part?",
+        answers: ["Nose", "Ears", "Neck", "Chin"],
+        correct: 0
+    },
+    {
+        category: "General Knowledge",
+        question: "Whose portrait appears on the United States two-dollar bill?",
+        answers: ["John Quincy Adams", "Martin Van Buren", "Thomas Jefferson", "Ulysses Grant"],
+        correct: 2
+    },
+    {
+        category: "Science & Nature",
+        question: "Which is the hottest planet in our solar system?",
+        answers: ["Jupiter", "Mercury", "Mars", "Venus"],
+        correct: 3
+    }
+];
  
-    const contact = contacts.find(function(item) {
-        return item.id === id;
-    });
+const setupScreen = document.getElementById("setupScreen");
+const quizScreen = document.getElementById("quizScreen");
+const resultScreen = document.getElementById("resultScreen");
  
-    if (!contact) return;
+const playerName = document.getElementById("playerName");
+const categorySelect = document.getElementById("category");
+const difficultySelect = document.getElementById("difficulty");
+const roundsInput = document.getElementById("rounds");
  
-    editingId = id;
+const startBtn = document.getElementById("startBtn");
+const answersBox = document.getElementById("answers");
  
-    nameInput.value = contact.name;
-    phoneInput.value = contact.phone;
-    emailInput.value = contact.email;
-    addressInput.value = contact.address;
-    groupInput.value = contact.group;
+const questionText = document.getElementById("questionText");
+const categoryText = document.getElementById("categoryText");
+const difficultyText = document.getElementById("difficultyText");
+const timerText = document.getElementById("timer");
+const roundText = document.getElementById("roundText");
+const roundNumber = document.getElementById("roundNumber");
+const progressBar = document.getElementById("progressBar");
+const scoreText = document.getElementById("score");
  
-    favoriteInput.checked = contact.favorite;
-    emergencyInput.checked = contact.emergency;
+let gameQuestions = [];
+let currentQuestion = 0;
+let score = 0;
+let correctAnswers = 0;
+let timer;
+let timeLeft = 15;
+let answered = false;
+let player = "";
  
-    document.getElementById("modalTitle").textContent = "Edit Contact";
+function startGame() {
+    player = playerName.value.trim();
  
-    openModal();
+    if (player === "") {
+        document.getElementById("setupError").textContent = "Please enter your name first!";
+        return;
+    }
+ 
+    let rounds = Number(roundsInput.value);
+ 
+    if (!Number.isInteger(rounds) || rounds < 1 || rounds > 50) {
+        document.getElementById("setupError").textContent = "Enter a number between 1 and 50!";
+        return;
+    }
+ 
+    document.getElementById("setupError").textContent = "";
+ 
+    let selectedCategory = categorySelect.value;
+ 
+    let availableQuestions = [...questions];
+ 
+    if (selectedCategory !== "Random Category") {
+        let filtered = availableQuestions.filter(q => q.category === selectedCategory);
+ 
+        if (filtered.length > 0) {
+            availableQuestions = filtered;
+        }
+    }
+ 
+    availableQuestions.sort(() => Math.random() - 0.5);
+ 
+    gameQuestions = [];
+ 
+    while (gameQuestions.length < rounds) {
+        gameQuestions.push(...availableQuestions);
+        availableQuestions = [...questions].sort(() => Math.random() - 0.5);
+    }
+ 
+    gameQuestions = gameQuestions.slice(0, rounds);
+ 
+    currentQuestion = 0;
+    score = 0;
+    correctAnswers = 0;
+ 
+    setupScreen.classList.add("hidden");
+    resultScreen.classList.add("hidden");
+    quizScreen.classList.remove("hidden");
+ 
+    showQuestion();
 }
  
-function deleteContact(id) {
+function showQuestion() {
+    clearInterval(timer);
  
-    Swal.fire({
-        title: "Are you sure?",
-        text: "Do you want to delete this contact?",
-        icon: "warning",
-        showCancelButton: true,
-        confirmButtonText: "Yes, delete it",
-        cancelButtonText: "Cancel"
-    }).then(function(result) {
+    answered = false;
+    timeLeft = 15;
  
-        if (result.isConfirmed) {
+    const q = gameQuestions[currentQuestion];
+    const total = gameQuestions.length;
+    const number = currentQuestion + 1;
  
-            contacts = contacts.filter(function(item) {
-                return item.id !== id;
-            });
+    questionText.textContent = q.question;
+    categoryText.textContent = q.category;
+    difficultyText.textContent = "● " + difficultySelect.value;
+    timerText.textContent = timeLeft;
  
-            saveData();
-            renderContacts();
+    roundText.textContent = `Round ${number}/${total}`;
+    roundNumber.textContent = `◎ ${number}/${total}`;
  
-            Swal.fire("Deleted!", "Contact deleted successfully", "success");
+    progressBar.style.width = `${(number / total) * 100}%`;
+ 
+    scoreText.textContent = score;
+ 
+    answersBox.innerHTML = "";
+ 
+    q.answers.forEach((answer, index) => {
+        const button = document.createElement("button");
+        button.className = "answer-btn";
+ 
+        const numberBox = document.createElement("span");
+        numberBox.className = "answer-number";
+        numberBox.textContent = index + 1;
+ 
+        const answerText = document.createElement("span");
+        answerText.textContent = answer;
+ 
+        button.appendChild(numberBox);
+        button.appendChild(answerText);
+ 
+        button.addEventListener("click", () => chooseAnswer(index));
+ 
+        answersBox.appendChild(button);
+    });
+ 
+    startTimer();
+}
+ 
+function startTimer() {
+    timer = setInterval(() => {
+        timeLeft--;
+        timerText.textContent = timeLeft;
+ 
+        if (timeLeft <= 0) {
+            clearInterval(timer);
+            chooseAnswer(-1);
+        }
+    }, 1000);
+}
+ 
+function chooseAnswer(selected) {
+    if (answered) return;
+ 
+    answered = true;
+    clearInterval(timer);
+ 
+    const q = gameQuestions[currentQuestion];
+    const buttons = answersBox.querySelectorAll(".answer-btn");
+ 
+    buttons.forEach((button, index) => {
+        button.disabled = true;
+ 
+        if (index === q.correct) {
+            button.classList.add("correct");
         }
  
+        if (index === selected && selected !== q.correct) {
+            button.classList.add("wrong");
+        }
     });
  
-}
- 
-function renderFavorites() {
- 
-    const favorites = contacts.filter(function(item) {
-        return item.favorite;
-    });
- 
-    favoritesList.innerHTML = "";
- 
-    if (favorites.length === 0) {
-        favoritesList.innerHTML = '<p class="empty-side">No favorites yet</p>';
-        return;
+    if (selected === q.correct) {
+        score++;
+        correctAnswers++;
+        scoreText.textContent = score;
     }
  
-    favorites.forEach(function(contact) {
+    setTimeout(() => {
+        currentQuestion++;
  
-        const item = document.createElement("div");
- 
-        item.className = "side-contact";
- 
-        item.innerHTML = `
-            <strong>${escapeHTML(contact.name)}</strong>
-            <span>${escapeHTML(contact.phone)}</span>
-            <button class="remove-favorite">★</button>
-        `;
- 
-        item.querySelector(".remove-favorite").addEventListener("click", function() {
- 
-            contact.favorite = false;
- 
-            saveData();
-            renderContacts();
- 
-        });
- 
-        favoritesList.appendChild(item);
- 
-    });
- 
+        if (currentQuestion < gameQuestions.length) {
+            showQuestion();
+        } else {
+            showResults();
+        }
+    }, 1000);
 }
  
-function renderEmergency() {
+function showResults() {
+    clearInterval(timer);
  
-    const emergencyContacts = contacts.filter(function(item) {
-        return item.emergency;
-    });
+    quizScreen.classList.add("hidden");
+    resultScreen.classList.remove("hidden");
  
-    emergencyList.innerHTML = "";
+    const total = gameQuestions.length;
+    const accuracy = Math.round((correctAnswers / total) * 100);
  
-    if (emergencyContacts.length === 0) {
-        emergencyList.innerHTML = '<p class="empty-side">No emergency contacts</p>';
-        return;
+    document.getElementById("resultName").textContent = `Well done, ${player}!`;
+    document.getElementById("finalScore").textContent = score;
+    document.getElementById("resultAccuracy").textContent =
+        `Correct Answers: ${correctAnswers} / ${total} (${accuracy}%)`;
+ 
+    let bestScore = Number(localStorage.getItem("quizMasterBest")) || 0;
+ 
+    if (score > bestScore) {
+        bestScore = score;
+        localStorage.setItem("quizMasterBest", bestScore);
     }
  
-    emergencyContacts.forEach(function(contact) {
- 
-        const item = document.createElement("div");
- 
-        item.className = "side-contact";
- 
-        item.innerHTML = `
-            <strong>${escapeHTML(contact.name)}</strong>
-            <span>${escapeHTML(contact.phone)}</span>
-            <button class="remove-emergency">♥</button>
-        `;
- 
-        item.querySelector(".remove-emergency").addEventListener("click", function() {
- 
-            contact.emergency = false;
- 
-            saveData();
-            renderContacts();
- 
-        });
- 
-        emergencyList.appendChild(item);
- 
-    });
- 
+    document.getElementById("highScore").textContent = `High Score: ${bestScore}`;
 }
  
-searchInput.addEventListener("input", function() {
+startBtn.addEventListener("click", startGame);
  
-    const value = searchInput.value.toLowerCase().trim();
- 
-    const result = contacts.filter(function(contact) {
- 
-        return (
-            contact.name.toLowerCase().includes(value) ||
-            contact.phone.toLowerCase().includes(value) ||
-            contact.email.toLowerCase().includes(value)
-        );
- 
-    });
- 
-    renderContacts(result);
- 
+document.getElementById("playAgain").addEventListener("click", () => {
+    clearInterval(timer);
+    resultScreen.classList.add("hidden");
+    setupScreen.classList.remove("hidden");
 });
  
-renderContacts();
+document.addEventListener("keydown", event => {
+    if (quizScreen.classList.contains("hidden") || answered) return;
+ 
+    const number = Number(event.key);
+ 
+    if (number >= 1 && number <= 4) {
+        chooseAnswer(number - 1);
+    }
+});
  
